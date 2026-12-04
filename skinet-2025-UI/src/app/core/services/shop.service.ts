@@ -4,7 +4,7 @@ import { Pagination } from '../../shared/models/pagination.model';
 import { Product } from '../../shared/models/product.model';
 import { Observable } from 'rxjs';
 import { ShopParams } from '../../shared/models/shopParams.model';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'

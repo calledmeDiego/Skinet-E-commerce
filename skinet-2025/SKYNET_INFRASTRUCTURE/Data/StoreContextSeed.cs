@@ -12,9 +12,11 @@ public class StoreContextSeed
 {
     public static async Task SeedAsync(StoreContext context)
     {
+        var seedDataDirectory = Path.Combine(AppContext.BaseDirectory, "Data", "SeedData");
+        
         if (!context.Products.Any())
         {
-            var productsData = await File.ReadAllTextAsync("../SKYNET_INFRASTRUCTURE/Data/SeedData/products.json");
+            var productsData = await File.ReadAllTextAsync(Path.Combine(seedDataDirectory, "products.json"));
 
             var products = JsonSerializer.Deserialize<List<Product>>(productsData);
 
@@ -31,7 +33,7 @@ public class StoreContextSeed
 
         if (!context.DeliveryMethods.Any())
         {
-            var deliveryData = await File.ReadAllTextAsync("../SKYNET_INFRASTRUCTURE/Data/SeedData/delivery.json");
+            var deliveryData = await File.ReadAllTextAsync(Path.Combine(seedDataDirectory, "delivery.json"));
 
             var methods = JsonSerializer.Deserialize<List<DeliveryMethod>>(deliveryData);
 

@@ -74,7 +74,7 @@ public class PaymentsController(IPaymentService paymentService, IUnitOfWork unit
             var order = await unitOfWork.Repository<Order>().GetEntityWithSpec(spec);
             if (order == null) throw new Exception("Order not found");
 
-            if ((long)order.GetTotal() * 100 != intent.Amount)
+            if ((long)(order.GetTotal() * 100m) != intent.Amount)
             {
                 order.Status = OrderStatus.PaymentMismatch;
             }

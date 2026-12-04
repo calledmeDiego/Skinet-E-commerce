@@ -56,7 +56,7 @@ public class PaymentService(IConfiguration configuration, ICartService cartServi
         {
             var options = new PaymentIntentCreateOptions
             {
-                Amount = (long)cart.Items.Sum(x => x.Quantity * (x.Price * 100)) + (long)shippingPrice * 100,
+                Amount = (long)cart.Items.Sum(x => x.Quantity * (x.Price * 100m)) + (long)(shippingPrice * 100m),
                 Currency = "usd",
                 PaymentMethodTypes = ["card"]
             };
@@ -69,7 +69,7 @@ public class PaymentService(IConfiguration configuration, ICartService cartServi
         {
             var options = new PaymentIntentUpdateOptions
             {
-                Amount = (long)cart.Items.Sum(x => x.Quantity * (x.Price * 100)) + (long)shippingPrice * 100,
+                Amount = (long)cart.Items.Sum(x => x.Quantity * (x.Price * 100m)) + (long)(shippingPrice * 100m),
             };
 
             intent = await service.UpdateAsync(cart.PaymentIntentId, options);

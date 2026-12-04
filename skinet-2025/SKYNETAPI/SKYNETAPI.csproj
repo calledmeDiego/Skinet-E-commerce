@@ -18,4 +18,11 @@
     <ProjectReference Include="..\SKYNET_INFRASTRUCTURE\SKYNET_INFRASTRUCTURE.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\SKYNET_INFRASTRUCTURE\Data\SeedData\*.json"
+             Link="Data\SeedData\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

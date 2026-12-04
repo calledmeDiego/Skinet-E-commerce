@@ -42,6 +42,8 @@ builder.Services.AddSignalR();
 
 // MIDDLEWARE CONSIDER
 var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<ExceptionMiddleware>();
@@ -55,7 +57,7 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapGroup("api").MapIdentityApi<AppUser>(); // use authentication and authorization
 app.MapHub<NotificationHub>("/hub/notifications");
-
+app.MapFallbackToFile("index.html");
 
 try
 {

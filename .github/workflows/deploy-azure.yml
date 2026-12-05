@@ -22,7 +22,7 @@ jobs:
       - name: Build Angular
         working-directory: skinet-2025-UI
         run: |
-          npm ci
+          npm ci --legacy-peer-deps
           npm run build
 
       - name: Copy Angular into API
